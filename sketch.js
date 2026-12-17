@@ -32,6 +32,7 @@ let groundTextureImg=await loadImage('./assets/ground.png');
 let groundGlareImg=await loadImage('./assets/groundGlare.png');
 let ballColor1Img=await load('./assets/ballColor1.png');
 let ballColor2Img=await load('./assets/ballColor2.png');
+let ballPortalImg=await load('./assets/ballPortal.png');
 let pusabFont=await load('/assets/fonts/PUSAB___.otf');
 frameRate(120);
 const TPS=240;
@@ -121,6 +122,7 @@ let dPortals=new Group();
 let uPortals=new Group();
 let sPortals=new Group();
 let cPortals=new Group();
+let bPortals=new Group();
 let yPads=new Group();
 let bPads=new Group();
 let pPads=new Group();
@@ -138,6 +140,7 @@ let dPortalStates=[];
 let uPortalStates=[];
 let sPortalStates=[];
 let cPortalStates=[];
+let bPortalStates=[];
 let yPadStates=[];
 let bPadStates=[];
 let pPadStates=[];
@@ -150,12 +153,12 @@ level1PlayButton.tint="#2d2dff";
 level1PlayButton.image.scale=0.6;
 let inAir=false;
 let onBlock=false;
-let level1Types=["s","s", "s","yO", "s", "s","yO", "s", "s", "s", "s", "s", "b", "b", "b","bO","bO","yO","bO", "b", "b", "b", "b", "b", "b", "s", "s","bO", "s", "s", "s", "s", "s", "s", "s", "s", "s", "s", "s", "s", "s", "s", "s", "s", "s", "b", "b", "b", "b", "b", "b", "b", "b","yO","yO", "b", "b", "b", "b", "b", "s", "s","yO","gO","gO","pO","rO", "b", "b", "b", "s", "s", "s", "s", "s", "s", "s", "s", "s", "s", "s", "s","sG","cG","yPa"];
-let level1Xs=   [925,975,1025, 975,1325,1375,1675,1725,1775,1825,1875,1925,1775,1825,1875,2025,2125,2150,2325,2375,2425,2475,2525,2575,2625,2575,2625,2775,2725,2775,2825,1975,2025,2075,2125,2175,2225,2275,2325,2375,2425,2475,3135,3175,3215,3075,3125,3175,3225,3275,3075,3175,3275,3125,3225,3075,3125,3175,3225,3275,3075,3275,3475,3600,3750,3900,4000,4150,4200,4250,3575,3625,3675,3725,3775,3825,3875,3925,3975,4025,4075,4125,4675,4875,  400];
-let level1Ys=   [275,275, 275, 225, 275, 275, 175, 275, 275, 275, 275, 275, 125, 125, 125, 225, -25, 125, 125,-125,-125,-125,-125,-125,-125, -75, -75,-275,-350,-350,-350, 275, 275, 275, 275, 275, 275, 275, 275, 275, 275, 275, 275, 275, 275, 100, 100, 100, 100, 100,  50,  50,  50,  50,  50,   0,   0,   0,   0,   0, 150, 150, 225, 125, 125, 150, 150,   0,   0,   0, 275, 275, 275, 275, 275, 275, 275, 275, 275, 275, 275, 275, 225, 225,  275];
-let level1Rots= [  0,  0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,    0,  0,   0,   0,   0,   0, 180, 180,   0, 180, 180, 180,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0, 180, 180,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,    0];
+let level1Types=["s","s", "s","yO", "s", "s","yO", "s", "s", "s", "s", "s", "b", "b", "b","bO","bO","yO","bO", "b", "b", "b", "b", "b", "b", "s", "s","bO", "s", "s", "s", "s", "s", "s", "s", "s", "s", "s", "s", "s", "s", "s", "s", "s", "s", "b", "b", "b", "b", "b", "b", "b", "b","yO","yO", "b", "b", "b", "b", "b", "s", "s","yO","gO","gO","pO","rO", "b", "b", "b", "s", "s", "s", "s", "s", "s", "s", "s", "s", "s", "s", "s","sG","cG","yPa","bG"];
+let level1Xs=   [925,975,1025, 975,1325,1375,1675,1725,1775,1825,1875,1925,1775,1825,1875,2025,2125,2150,2325,2375,2425,2475,2525,2575,2625,2575,2625,2775,2725,2775,2825,1975,2025,2075,2125,2175,2225,2275,2325,2375,2425,2475,3135,3175,3215,3075,3125,3175,3225,3275,3075,3175,3275,3125,3225,3075,3125,3175,3225,3275,3075,3275,3475,3600,3750,3900,4000,4150,4200,4250,3575,3625,3675,3725,3775,3825,3875,3925,3975,4025,4075,4125,4675,4875,  400, 700];
+let level1Ys=   [275,275, 275, 225, 275, 275, 175, 275, 275, 275, 275, 275, 125, 125, 125, 225, -25, 125, 125,-125,-125,-125,-125,-125,-125, -75, -75,-275,-350,-350,-350, 275, 275, 275, 275, 275, 275, 275, 275, 275, 275, 275, 275, 275, 275, 100, 100, 100, 100, 100,  50,  50,  50,  50,  50,   0,   0,   0,   0,   0, 150, 150, 225, 125, 125, 150, 150,   0,   0,   0, 275, 275, 275, 275, 275, 275, 275, 275, 275, 275, 275, 275, 225, 225,  275,-125];
+let level1Rots= [  0,  0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,    0,  0,   0,   0,   0,   0, 180, 180,   0, 180, 180, 180,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0, 180, 180,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,    0,0];
 let objectCreated=[];
-let level1SGm="ball";
+let level1SGm="ship";
 let level1SSpeed=-8.583;
 let cubeVis=true;
 let deadTime=0;
@@ -403,6 +406,9 @@ function updateMenus(){
         for (let i=0; i<cPortalStates.length; i++){
           cPortalStates.splice(0,1);
         }
+        for (let i=0; i<bPortalStates.length; i++){
+          bPortalStates.splice(0,1);
+        }
         for (let i=0; i<yPadStates.length; i++){
           yPadStates.splice(0,1);
         }
@@ -481,6 +487,9 @@ function updateMenus(){
         }
         for (let i=0; i<cPortalStates.length; i++){
           cPortalStates.splice(0,1);
+        }
+        for (let i=0; i<bPortalStates.length; i++){
+          bPortalStates.splice(0,1);
         }
         for (let i=0; i<yPadStates.length; i++){
           yPadStates.splice(0,1);
@@ -580,6 +589,18 @@ function physicsTick(){
     groundCreated=true;
     grounds.vel.x=speed;
     topGrounds.vel.x=speed;
+    ground.y=350;
+    if(level1SGm=="ship"){
+      topGround.y=ground.y-600;
+      for (let i=0; i<topGrounds.length; i++){
+        topGrounds[i].y=-310;
+      }
+    }else if(level1SGm=="ball"){
+      topGround.y=ground.y-500;
+      for (let i=0; i<topGrounds.length; i++){
+        topGrounds[i].y=-212.5;
+      }
+    }
   }
   if (canBuffer==false&&jumpReleased){
       canBuffer=true;
@@ -613,6 +634,8 @@ function physicsTick(){
           createShipPortal(objectX,level1Ys[i],level1Rots[i]);
         }else if(level1Types[i]=="cG"){
           createCubePortal(objectX,level1Ys[i],level1Rots[i]);
+        }else if(level1Types[i]=="bG"){
+          createBallPortal(objectX,level1Ys[i],level1Rots[i]);
         }else if(level1Types[i]=="wS"){
           createWSpike(objectX,level1Ys[i],level1Rots[i]);
         }else if(level1Types[i]=="yPa"){
@@ -678,6 +701,9 @@ function physicsTick(){
       }
       if(cPortals.length<cPortalStates.length){
         cPortalStates.splice(0,1);
+      }
+      if(bPortals.length<bPortalStates.length){
+        bPortalStates.splice(0,1);
       }
       if(yPads.length<yPadStates.length){
         yPadStates.splice(0,1);
@@ -784,6 +810,9 @@ function physicsTick(){
       }
       for (let i=0; i<cPortalStates.length; i++){
         cPortalStates.splice(0,1);
+      }
+      for (let i=0; i<bPortalStates.length; i++){
+        bPortalStates.splice(0,1);
       }
       for (let i=0; i<yPadStates.length; i++){
         yPadStates.splice(0,1);
@@ -919,6 +948,25 @@ function physicsTick(){
           }
         }
         gameMode="ship";
+      }
+    }
+    //ball Portal
+    for (let i=0; i<bPortals.length; i++){
+      if (cube.overlapping(bPortals[i])&&bPortalStates[i]=="active"&&dead==false){
+        bPortalStates[i]="inactive";
+        if (bPortals[i].y<50){
+          ballCamResetY=bPortals[i].y;
+          cameraAnchor.vel.y=-(cameraAnchor.y-bPortals[i].y)/10;
+          ground.y=bPortals[i].y+250;
+          topGround.y=bPortals[i].y-250;
+          for (let i=0; i<topGrounds.length; i++){
+            topGrounds[i].y=topGround.y-22;
+          }
+          for (let i=0; i<grounds.length; i++){
+            grounds[i].y=ground.y+22;
+          }
+        }
+        gameMode="ball";
       }
     }
     //yelllllow padsss
@@ -1249,6 +1297,25 @@ function physicsTick(){
         onBlock=false;
       }
     }
+    //ball Portal
+    for (let i=0; i<bPortals.length; i++){
+      if (shipHbx.overlapping(bPortals[i])&&bPortalStates[i]=="active"&&dead==false){
+        bPortalStates[i]="inactive";
+        if (bPortals[i].y<50){
+          ballCamResetY=bPortals[i].y;
+          cameraAnchor.vel.y=-(cameraAnchor.y-bPortals[i].y)/10;
+          ground.y=bPortals[i].y+250;
+          topGround.y=bPortals[i].y-250;
+          for (let i=0; i<topGrounds.length; i++){
+            topGrounds[i].y=topGround.y-62;
+          }
+          for (let i=0; i<grounds.length; i++){
+            grounds[i].y=ground.y+62;
+          }
+        }
+        gameMode="ball";
+      }
+    }
     //yelllllow padsss
     for (let i=0; i<yPads.length; i++){
       if (shipHbx.overlapping(yPads[i])&&yPadStates[i]=="active"&&dead==false){
@@ -1383,6 +1450,9 @@ function physicsTick(){
       for (let i=0; i<cPortalStates.length; i++){
         cPortalStates.splice(0,1);
       }
+      for (let i=0; i<bPortalStates.length; i++){
+        bPortalStates.splice(0,1);
+      }
       for (let i=0; i<yPadStates.length; i++){
         yPadStates.splice(0,1);
       }
@@ -1426,21 +1496,21 @@ function physicsTick(){
     shipI.y=ship.y;
     shipI.rotation=ship.rotation;
     shipHbx.y=ship.y;
-    shipHbx.rotation=ship.rotation;
+    shipHbx.rotation=0;
     cube.y=ship.y;
     ball.y=ship.y;
     ball.y=cube.y;
-    if(camera.y>-25&&page=="inLevel"){
+    if(camera.y>-25&&page=="inLevel"&&gameMode=="ship"){
       topGround.y=ground.y-600;
       cameraAnchor.vel.y=-(camera.y-50)/5;
       for (let i=0; i<topGrounds.length; i++){
         topGrounds[i].y=-310;
       }
     }
-    if (camera.y==ground.y-300&&cameraAnchor.vel.y!=0){
+    if (camera.y==ground.y-300&&cameraAnchor.vel.y!=0&&gameMode=="ship"){
       cameraAnchor.vel.y=0;
     }
-    if (cameraAnchor.y==shipCamResetY&&cameraAnchor.vel.y!=0){
+    if (cameraAnchor.y==shipCamResetY&&cameraAnchor.vel.y!=0&&gameMode=="ship"){
       cameraAnchor.vel.y=0;
     }
   }
@@ -1451,42 +1521,25 @@ function physicsTick(){
       topGround.y=ground.y-500;
       if (level1SGm=="ball"){
         cameraAnchor.y=100;
-      }else if (ballCamResetY>=100){
+      }else if(gameMode=="ball"){
         cameraAnchor.vel.y=-(camera.y-100)/5;
-      }else{
-        cameraAnchor.vel.y=-(camera.y-ballCamResetY)/5;
       }
       for (let i=0; i<topGrounds.length; i++){
         topGrounds[i].y=-212.5;
       }
     }
-    if (camera.y==ground.y-250&&cameraAnchor.vel.y!=0){
+    if (camera.y==ground.y-250&&cameraAnchor.vel.y!=0&&gameMode=="ball"){
       cameraAnchor.vel.y=0;
     }
-    if (cameraAnchor.y==ballCamResetY&&cameraAnchor.vel.y!=0){
+    if (cameraAnchor.y==ballCamResetY&&cameraAnchor.vel.y!=0&&gameMode=="ball"){
       cameraAnchor.vel.y=0;
     }
-    // if (isUpsideDown==false&&gravity=="up"){
-    //   ball.scale.y=-1;
-    //   ballI.scale.y=-1;
-    //   isUpsideDown=true;
-    //   isRightSideUp=false;
-    //   ball.rotationSpeed=-6;
-    // }
-    // if (isRightSideUp==false&&gravity=="down"){
-    //   ball.scale.y=1;
-    //   ballI.scale.y=1;
-    //   isRightSideUp=true;
-    //   isUpsideDown=false;
-    //   ball.rotationSpeed=6;
-    // }
     
     if (gravity=="down"&&dead==false){
       ball.rotationSpeed=6;
     }else if(gravity=="up"&&dead==false){
       ball.rotationSpeed=-6;
     }
-    //RFU for object interactions
     //yalllllow orbesss
     for (let i=0; i<yOrbs.length; i++){
       if (shipHbx.overlapping(yOrbs[i])&&jumpHeld&&yOrbStates[i]=="active"&&canBuffer==true&&dead==false){
@@ -1575,6 +1628,10 @@ function physicsTick(){
     for (let i=0; i<cPortals.length; i++){
       if (shipHbx.overlapping(cPortals[i])&&cPortalStates[i]=="active"&&dead==false){
         cPortalStates[i]="inactive";
+        ground.y=350;
+        gameMode="cube";
+        inAir=true;
+        onBlock=false;
       }
     }
     //ship Portal
@@ -1595,6 +1652,12 @@ function physicsTick(){
           }
         }
         gameMode="ship";
+      }
+    }
+    //ball Portal
+    for (let i=0; i<bPortals.length; i++){
+      if (shipHbx.overlapping(bPortals[i])&&bPortalStates[i]=="active"&&dead==false){
+        bPortalStates[i]="inactive";
       }
     }
     //yelllllow padsss
@@ -1648,7 +1711,6 @@ function physicsTick(){
       }
     }
 
-    //
     //blocky collision 
     if (gameMode=="ball" && dead==false){
       let dir=gravity=="down" ? 1 : -1;
@@ -1701,7 +1763,6 @@ function physicsTick(){
       }
     }
 
-
     if (gameMode=="ball" && !dead){
       let nextY=ball.y+ball.vel.y*TICK_SCALE;
       
@@ -1724,6 +1785,27 @@ function physicsTick(){
         }
       }
     }
+    if(shipHbx.overlapping(blocks)&&gameMode=="ball"&&inAir==true&&onBlock==false){
+      if(gravity=="down"){
+        for(let i=0; i<blocks.length; i++){
+          if (shipHbx.overlapping(blocks[i])&&ball.vel.y>0&&ball.x<=blocks[i].x+25&&ball.x>=blocks[i].x-25&&ball.y<=blocks[i].y-35){
+            onBlock=true;
+            inAir=false;
+            ball.vel.y=0;
+          }
+        }
+      }else if(gravity=="up"){
+        for(let i=0; i<blocks.length; i++){
+          if (shipHbx.overlapping(blocks[i])&&ball.vel.y<0&&ball.x<=blocks[i].x+25&&ball.x>=blocks[i].x-25&&ball.y>=blocks[i].y+35){
+            onBlock=true;
+            inAir=false;
+            ball.vel.y=0;
+          }
+        }
+      }
+    }
+
+
     for(let i=0; i<blocks.length; i++){
       CBlockDHbx.x=ball.x;
       CBlockDHbx.y=ball.y;
@@ -1737,7 +1819,7 @@ function physicsTick(){
       }
     }
     for(let i=0; i<spikes.length; i++){CBlockDHbx.x=ball.x;
-      shipHbx.y=ball.y;
+      ball.y=ball.y;
       if (shipHbx.overlapping(spikes[i])&&deadTime==0){
         level.vel.x=0;
         dead=true;
@@ -1802,6 +1884,9 @@ function physicsTick(){
       for (let i=0; i<cPortalStates.length; i++){
         cPortalStates.splice(0,1);
       }
+      for (let i=0; i<bPortalStates.length; i++){
+        bPortalStates.splice(0,1);
+      }
       for (let i=0; i<yPadStates.length; i++){
         yPadStates.splice(0,1);
       }
@@ -1823,6 +1908,7 @@ function physicsTick(){
       ggg2[0].delete();
     }
 
+
     if (jumpHeld&&page=="inLevel"&&gameMode=="ball"&&dead==false&&inAir==false&&canBuffer==true){
       if(gravity=="down"){
         gravity="up";
@@ -1838,8 +1924,17 @@ function physicsTick(){
     if (inAir && gameMode=="ball" && !dead){
       ball.vel.y=predictBallVelocity();
     }
-    //console.log(camera.y);
-    //console.log(ball.vel.y);
+    //console.log("in air:"+inAir);
+    //console.log("on block:"+onBlock);
+    //console.log("camera y pos:+"camera.y);
+    //console.log("velocity of ball:"+ball.vel.y);
+    shipHbx.vel.y=ball.vel.y;
+    cube.vel.y=ball.vel.y;
+    CBlockDHbx.y=ball.y;
+    CBlockDHbx.rotation=ball.rotation;
+    cube.rotation=ball.rotation;
+    CBlockCHbx.y=ball.y;
+    cube.y=ball.y;
   }
   ship.y=ball.y;
   shipHbx.y=ball.y;
@@ -1860,7 +1955,17 @@ function physicsTick(){
   ){
     xOffset+=speed*TICK_SCALE;
   }
-
+  if(levelState=="paused"){
+    cube.vel.y=0;
+    CBlockCHbx.vel.y=0;
+    CBlockDHbx.vel.y=0;
+    cubeInner.vel.y=0;
+    ship.vel.y=0;
+    shipI.vel.y=0;
+    shipHbx.vel.y=0;
+    ball.vel.y=0;
+    ballI.vel.y=0;
+  }
 }
 
 function syncVisuals(){
@@ -1892,6 +1997,7 @@ function syncVisuals(){
     uPortals.visible=debugMode;
     sPortals.visible=debugMode;
     cPortals.visible=debugMode;
+    bPortals.visible=debugMode;
     yPads.visible=debugMode;
     bPads.visible=debugMode;
     pPads.visible=debugMode;
@@ -1952,6 +2058,7 @@ function syncVisuals(){
     uPortals.visible=false;
     sPortals.visible=false;
     cPortals.visible=false;
+    bPortals.visible=false;
     topGrounds.visible=false;
     yPads.visible=false;
     bPads.visible=false;
@@ -2277,6 +2384,25 @@ function createCubePortal(x,y,rot){
   objects.add(cPortalHbx);
   objects.add(cPortal);
   cPortal.layer=5;
+}
+function createBallPortal(x,y,rot){
+  let bPortalHbx=new Sprite(x,y,50,116,KIN);
+  bPortalHbx.shapeColor='#32ff32';
+  bPortalHbx.visible=true;
+  bPortalHbx.collider='none';
+  bPortals.add(bPortalHbx);
+  level.add(bPortalHbx);
+  bPortalHbx.rotation=rot;
+  bPortalStates.push("active");
+  let bPortal=new Sprite(x,y,50,150,KIN);
+  bPortal.img=ballPortalImg;
+  bPortal.image.scale=0.46;
+  bPortal.collider='none';
+  bPortal.rotation=rot;
+  level.add(bPortal);
+  objects.add(bPortalHbx);
+  objects.add(bPortal);
+  bPortal.layer=5;
 }
 function createWSpike(x,y,rot){
   let wSpike=new Sprite(x,y,50,50,KIN);
